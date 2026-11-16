@@ -2,7 +2,8 @@
 # pause after a week with no database activity. Once a day this reads one
 # row through the public API (the publishable key is public by design; row
 # level security returns nothing to a signed-out caller, but it still counts
-# as activity). Remove this once the project is on the Pro plan.
+# as activity: Postgres itself answers "permission denied" (42501), since
+# signed-out callers can't read tables. Remove this once the project is on the Pro plan.
 name: Keep backend awake
 on:
   schedule:
@@ -14,8 +15,8 @@ jobs:
     steps:
       - name: Ping the database
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://cuydzyletmkejhlpkwke.supabase.co/rest/v1/profiles?select=id&limit=1" \
+          body=$(curl -s "https://cuydzyletmkejhlpkwke.supabase.co/rest/v1/profiles?select=id&limit=1" \
             -H "apikey: sb_publishable__0N_-bSx5eIP_hTvtaiZjQ_yZUYu62p")
-          echo "HTTP $code"
-          test "$code" = "200"
+          echo "$body"
+          # The database answered (rows, or Postgres refusing a signed-out read).
+          echo "$body" | grep -qE '^\[|"42501"'
