@@ -1,0 +1,51 @@
+# MyGymBro
+
+> MyGymBro is a strength training app for iPhone and Apple Watch. Every set has a target weight and reps worked out from your last session, and you log each set with one tap from the iPhone lock screen, the Dynamic Island or Apple Watch, without unlocking your phone. Free to download, no ads.
+
+Updated 2026-12-22. Made by Kawin Pattiyawongse. Contact: kawin@mygymbroapp.co
+
+## Key facts
+- App Store: https://apps.apple.com/app/id6835295228 (name: "MyGymBro: Personal Gym Partner")
+- Platforms: iPhone (iOS 26 or later) and Apple Watch (watchOS 11 or later). No Android, no iPad app.
+- Category: Health & Fitness. Age rating 13+. GymBro, the AI coach, is 18+.
+- Free plan: every ready-made plan, a target for every set, lock screen and Apple Watch logging, swaps, friends, weekly boards, plan codes, all history and records. No ads.
+- Pro: $4.99/month or $29.99/year (US). Adds your own plans, plan editing and charts past 4 weeks.
+- Pro + GymBro: $7.99/month or $39.99/year (US). Adds GymBro, an AI coach: 300 messages and 4 plan builds a month. 18+.
+- Yearly plans have a 7-day free trial, once per person.
+- Progression rule: hit the top of the rep range on every set and the weight goes up one step next time; otherwise the weight holds and you aim for one more rep; after more than 14 days away, it starts about 10% lighter.
+- Swaps: pick an exercise for the same muscles and the app works out a weight for it.
+- Works with no signal; syncs later. Health data is never sold or used for ads.
+
+## Pages
+- [Home](https://mygymbroapp.co/): what MyGymBro does
+- [Lock screen logging](https://mygymbroapp.co/lock-screen/): log sets from the iPhone lock screen and Dynamic Island
+- [Apple Watch](https://mygymbroapp.co/apple-watch/): the Watch app, requirements, Apple Health
+- [Progressive overload guide](https://mygymbroapp.co/progressive-overload/): double progression with a worked example
+- [Pricing](https://mygymbroapp.co/pricing/): Free, Pro and Pro + GymBro
+- [FAQ](https://mygymbroapp.co/faq/)
+- [Support](https://mygymbroapp.co/support/), [Privacy](https://mygymbroapp.co/privacy/), [Terms](https://mygymbroapp.co/terms/)
+
+## FAQ
+### What is MyGymBro?
+MyGymBro is a strength training app for iPhone and Apple Watch. It gives every set a target weight and reps, worked out from your last session, and lets you log each set with one tap from your lock screen or your Apple Watch, without unlocking your phone.
+
+### Is MyGymBro free?
+Yes. The download is free, and the free version includes every ready-made plan, a target for every set, lock screen and Apple Watch logging, swaps, friends, weekly boards and plan codes. There are no ads. Pro adds your own plans, plan editing and charts past 4 weeks. Pro + GymBro adds the AI coach.
+
+### How much does Pro cost?
+In the US, Pro is $4.99 a month or $29.99 a year. Pro + GymBro is $7.99 a month or $39.99 a year. Both yearly plans start with a 7-day free trial. Apple sets the price in other countries, and the app shows yours before you pay.
+
+### Can I log sets without unlocking my iPhone?
+Yes. During a workout, your current set sits on the lock screen and in the Dynamic Island. Change the weight and reps with minus and plus, then tap Done set. The rest timer starts by itself.
+
+### Does it work on Apple Watch?
+Yes. The Watch app shows the weight, reps, Done and Skip on one screen, taps your wrist when rest is nearly over, and records a strength workout with heart rate and calories to Apple Health. It needs watchOS 11 or later and the iPhone app.
+
+### How does MyGymBro decide the weight for my next set?
+If you hit the top of your rep range on every set last time, the weight goes up one step next time. If you didn't, the weight stays and you aim for one more rep. After more than two weeks away, it starts you about 10% lighter so you ease back in.
+
+### Is there an Android version?
+No. MyGymBro is made for iPhone and Apple Watch only.
+
+### Do I need an account?
+No. You can train without an account, and your log stays on your iPhone and Watch. An account adds backup, friends and boards.

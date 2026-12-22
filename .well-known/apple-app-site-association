@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "CCU4RA7AW2.co.mygymbroapp.mygymbro"
+        ],
+        "components": [
+          {
+            "/": "/add/*",
+            "comment": "Friend invite"
+          },
+          {
+            "/": "/plan/*",
+            "comment": "Plan code"
+          }
+        ]
+      }
+    ]
+  }
+}
