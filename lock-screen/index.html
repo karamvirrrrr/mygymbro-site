@@ -5,23 +5,25 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Log workouts from your iPhone lock screen · MyGymBro</title>
-<meta name="description" content="MyGymBro puts your current set on the iPhone lock screen and Dynamic Island. Change weight and reps, tap Done set, and the rest timer starts. No unlocking.">
+<meta name="description" content="Log sets, change weight and reps, and see your rest timer on the iPhone lock screen and Dynamic Island. MyGymBro is a free workout tracker for iPhone.">
 <link rel="canonical" href="https://mygymbroapp.co/lock-screen/">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="application-name" content="MyGymBro">
 <meta name="theme-color" content="#000000">
 <meta name="apple-itunes-app" content="app-id=6835295228">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyGymBro">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Log workouts from your iPhone lock screen · MyGymBro">
-<meta property="og:description" content="MyGymBro puts your current set on the iPhone lock screen and Dynamic Island. Change weight and reps, tap Done set, and the rest timer starts. No unlocking.">
+<meta property="og:description" content="Log sets, change weight and reps, and see your rest timer on the iPhone lock screen and Dynamic Island. MyGymBro is a free workout tracker for iPhone.">
 <meta property="og:url" content="https://mygymbroapp.co/lock-screen/">
 <meta property="og:image" content="https://mygymbroapp.co/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MyGymBro on iPhone and Apple Watch">
+<meta property="og:image:alt" content="MyGymBro on iPhone and Apple Watch, showing the weight and reps for a set">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Log workouts from your iPhone lock screen · MyGymBro">
-<meta name="twitter:description" content="MyGymBro puts your current set on the iPhone lock screen and Dynamic Island. Change weight and reps, tap Done set, and the rest timer starts. No unlocking.">
+<meta name="twitter:description" content="Log sets, change weight and reps, and see your rest timer on the iPhone lock screen and Dynamic Island. MyGymBro is a free workout tracker for iPhone.">
 <meta name="twitter:image" content="https://mygymbroapp.co/share.jpg">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -62,35 +64,44 @@
    "@id": "https://mygymbroapp.co/#app",
    "name": "MyGymBro: Personal Gym Partner",
    "alternateName": "MyGymBro",
-   "description": "A strength training app for iPhone and Apple Watch. Every set has a target weight and reps worked out from your last session, and you log it in one tap from the lock screen or Apple Watch.",
+   "description": "A gym app and workout tracker for iPhone and Apple Watch. It gives you the weight and reps for every set, based on your last workout, and you log each set from the lock screen or Apple Watch.",
    "applicationCategory": "HealthApplication",
-   "applicationSubCategory": "Strength training",
+   "applicationSubCategory": "Gym workout tracker",
    "operatingSystem": "iOS 26 or later; watchOS 11 or later for the Apple Watch app",
    "url": "https://mygymbroapp.co/",
    "downloadUrl": "https://apps.apple.com/app/id6835295228",
    "installUrl": "https://apps.apple.com/app/id6835295228",
-   "image": "https://mygymbroapp.co/img/phone-lock.webp",
+   "image": "https://mygymbroapp.co/img/hero-phone.webp",
    "screenshot": [
     "https://mygymbroapp.co/img/phone-lock.webp",
     "https://mygymbroapp.co/img/phone-set.webp",
     "https://mygymbroapp.co/img/phone-rest-next.webp",
-    "https://mygymbroapp.co/img/phone-swap.webp",
+    "https://mygymbroapp.co/img/phone-coach.webp",
     "https://mygymbroapp.co/img/phone-board.webp"
    ],
    "publisher": {
     "@id": "https://mygymbroapp.co/#org"
    },
-   "inLanguage": "en",
+   "inLanguage": [
+    "en",
+    "th",
+    "es-MX",
+    "pt-BR"
+   ],
+   "isAccessibleForFree": true,
    "contentRating": "13+",
    "featureList": [
-    "A target weight and reps for every set, from your last session",
-    "Log sets from the iPhone lock screen and Dynamic Island",
+    "A target weight and reps for every set, based on your last workout",
+    "Workout logging from the iPhone lock screen and Dynamic Island",
     "Apple Watch app with weight, reps, Done and Skip",
-    "Automatic rest timer that shows what is next",
-    "Swap a busy machine and get the right weight for the new exercise",
-    "Weekly boards with friends",
-    "Share a plan with one code",
-    "GymBro, an AI coach, with Pro + GymBro (18+)"
+    "Automatic rest timer that shows the next exercise",
+    "Five free workout plans: full body, upper lower, push pull legs, dumbbells only and 5x5",
+    "Exercise swaps with a suggested weight for the new exercise",
+    "Weekly leaderboard with friends",
+    "Plan sharing with a code",
+    "Charts and personal records for every lift",
+    "Works offline",
+    "GymBro, an AI coach that builds workout plans, with Pro + GymBro (18+)"
    ],
    "offers": [
     {
@@ -196,46 +207,46 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/" aria-label="MyGymBro home"><img src="/icon.png" width="30" height="30" alt="">MyGymBro</a>
-    <nav class="nav" aria-label="Main"><a href="/#features">Features</a><a href="/apple-watch/">Apple Watch</a><a href="/lock-screen/" aria-current="page">Lock screen</a><a href="/progressive-overload/">Guide</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a></nav>
+    <nav class="nav" aria-label="Main"><a href="/#features">Features</a><a href="/workout-plans/">Workout plans</a><a href="/ai-gym-coach/">AI coach</a><a href="/apple-watch/">Apple Watch</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a></nav>
     <a class="btn btn-sm head-cta" href="https://apps.apple.com/app/id6835295228" rel="noopener"><span class="roll"><span>Get the app</span><span aria-hidden="true">Get the app</span></span></a>
     <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
-<nav class="menu" id="menu" aria-label="Menu"><a href="/#features">Features</a><a href="/apple-watch/">Apple Watch</a><a href="/lock-screen/">Lock screen</a><a href="/progressive-overload/">Guide</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a><a class="btn btn-hot" href="https://apps.apple.com/app/id6835295228" rel="noopener"><span class="roll"><span>Download on the App Store</span><span aria-hidden="true">Download on the App Store</span></span></a></nav>
+<nav class="menu" id="menu" aria-label="Menu"><a href="/#features">Features</a><a href="/workout-plans/">Workout plans</a><a href="/ai-gym-coach/">AI coach</a><a href="/apple-watch/">Apple Watch</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a><a class="btn btn-hot" href="https://apps.apple.com/app/id6835295228" rel="noopener"><span class="roll"><span>Download on the App Store</span><span aria-hidden="true">Download on the App Store</span></span></a></nav>
 <main id="main">
-<section class="scene lead-scene " aria-labelledby="h1">
+<section class="scene lead-scene fade-l" aria-labelledby="h1">
   <div class="film" data-film style="--focus:100% 50%;--focus-s:84% 50%;--shift:9%"><img src="/media/lock.webp" width="1600" height="900" alt="MyGymBro set card on the iPhone lock screen" fetchpriority="high" decoding="async"><video data-src="/media/lock.mp4" width="1600" height="900" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
   <div class="wrap"><div class="txt" data-enter>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Lock screen logging</span></nav>
     <h1 id="h1">Log your workout from the iPhone lock screen</h1>
-    <p class="lead">Your set lives on the lock screen and in the Dynamic Island. Change the weight and reps, tap Done set, and rest starts. No unlocking, no typing.</p>
+    <p class="lead">Your current set stays on the lock screen and in the Dynamic Island while you train. Change the weight or reps, then tap Done set. You don't need to unlock your phone.</p>
     <div class="actions"><a class="btn btn-hot" href="https://apps.apple.com/app/id6835295228" rel="noopener"><span class="roll"><span>Download on the App Store</span><span aria-hidden="true">Download on the App Store</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-    <p class="small facts">Weight and reps on the lock screen. Rest timer starts by itself.</p>
+    <p class="small facts">Weight and reps on the lock screen. Free in the app.</p>
   </div></div>
 </section>
 <section class="pad" aria-labelledby="ls-how">
   <div class="wrap">
-    <div class="sec-head"><h2 id="ls-how">One set, start to finish</h2><p>Here is what a set looks like with your phone locked on the bench.</p></div>
-    <div class="cols">
-      <div><h3>See your target</h3><p>The card shows the exercise, the set number and today's weight and reps, worked out from last time.</p></div>
-      <div><h3>Adjust if you need to</h3><p>Went heavier or got one more rep? Tap minus or plus for weight and reps right there.</p></div>
-      <div><h3>Tap Done set</h3><p>The set is saved and rest counts down in orange, with the next exercise and +15 s or Skip rest.</p></div>
-    </div>
+    <div class="sec-head"><h2 id="ls-how">How to log a set from the lock screen</h2></div>
+    <ul class="perks three">
+      <li><img class="ico" src="/img/icon-target.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><h3>1. Check your target</h3><p>The card shows the exercise, the set number, and the weight and reps for today.</p></li>
+      <li><img class="ico" src="/img/icon-dumbbell.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><h3>2. Change it if you need to</h3><p>If you lifted more or got an extra rep, tap minus or plus to correct it.</p></li>
+      <li><img class="ico" src="/img/icon-lock.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><h3>3. Tap Done set</h3><p>The set is saved and your rest timer starts. The card shows the next exercise.</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="pad" aria-labelledby="ls-pics">
   <div class="wrap split">
     <div>
-      <h2 id="ls-pics">Rest that tells you what's next</h2>
-      <p class="lead">After every set, the timer starts on its own. It shows the next exercise, so you can set up while you rest. Your Apple Watch taps your wrist when rest is nearly over.</p>
+      <h2 id="ls-pics">The rest timer starts after every set</h2>
+      <p class="lead">You can see the next exercise while you rest, so you have time to set it up. Add 15 seconds if you need longer, or skip the rest if you're ready. Your Apple Watch taps your wrist when the time is almost up.</p>
       <a class="link" href="/apple-watch/">See the Apple Watch app</a>
     </div>
     <div class="pic"><img src="/img/phone-rest-next.webp" width="360" height="736" alt="Orange rest screen counting down with the next exercise" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
-<section class="paper pad" aria-labelledby="ls-faq">
+<section class="raise pad" aria-labelledby="ls-faq">
   <div class="wrap faq-split">
     <div><h2 id="ls-faq">Lock screen questions</h2></div>
     <div class="faq-list"><details><summary>Can you log a workout from the iPhone lock screen?</summary><div class="a"><p>With MyGymBro, yes. When a workout starts, your current set shows on the lock screen and in the Dynamic Island as a Live Activity. You can change the weight and reps there and tap Done set without unlocking.</p></div></details><details><summary>Do other gym apps let you change the weight on the lock screen?</summary><div class="a"><p>Some apps let you tick a set from the lock screen. In our research in November 2026, MyGymBro was the only app we found that also lets you change the weight and reps there.</p></div></details><details><summary>What happens after I tap Done set?</summary><div class="a"><p>The set is logged and the rest timer starts. The lock screen card turns orange and counts down, shows the next exercise, and offers +15 s and Skip rest. When rest ends, your next set is waiting.</p></div></details><details><summary>Does it work when my phone is in my pocket or the app is closed?</summary><div class="a"><p>Yes. The buttons run even when the app isn't open, and the card stays on the lock screen for the whole workout.</p></div></details><details><summary>Which iPhones does this work on?</summary><div class="a"><p>MyGymBro needs iOS 26 or later. The Dynamic Island card shows on iPhones that have a Dynamic Island; the lock screen card works on all of them.</p></div></details></div>
@@ -244,9 +255,9 @@
 <section class="scene right split-bar" aria-labelledby="close-h">
   <div class="film" data-film style="--focus:100% 50%;--focus-s:30% 50%;--grow:1.36"><img src="/media/slam.webp" width="1600" height="900" alt="A plate locked on the bar, glowing with heat" loading="lazy" decoding="async"><video data-src="/media/slam.mp4" width="1600" height="900" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
   <div class="wrap"><div class="txt">
-    <h2 id="close-h" data-words>Keep your phone locked and your hands on the bar</h2>
-    <div><p class="lead">Download MyGymBro free and log your next set from the lock screen.</p>
-    <div class="actions"><a class="btn btn-hot" href="https://apps.apple.com/app/id6835295228" rel="noopener"><span class="roll"><span>Download on the App Store</span><span aria-hidden="true">Download on the App Store</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-soft" href="/pricing/"><span class="roll"><span>See the plans</span><span aria-hidden="true">See the plans</span></span></a></div></div>
+    <h2 id="close-h" data-words>Log your next workout from the lock screen</h2>
+    <div><p class="lead">Lock screen logging is part of the free app. Download MyGymBro and try it on your next set.</p>
+    <div class="actions"><a class="btn btn-hot" href="https://apps.apple.com/app/id6835295228" rel="noopener"><span class="roll"><span>Download on the App Store</span><span aria-hidden="true">Download on the App Store</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-soft" href="/pricing/"><span class="roll"><span>See pricing</span><span aria-hidden="true">See pricing</span></span></a></div></div>
   </div></div>
 </section>
 </main>
@@ -255,7 +266,7 @@
     <div class="foot-top">
       <div class="about">
         <a class="brand" href="/"><img src="/icon.png" width="30" height="30" alt="">MyGymBro</a>
-        <p>The strength training app for iPhone and Apple Watch that gives every set a target, and lets you log it from your lock screen.</p>
+        <p>A gym app and workout tracker for iPhone and Apple Watch. It gives you the weight and reps for every set.</p>
         <a class="btn btn-soft btn-sm" href="https://apps.apple.com/app/id6835295228" rel="noopener"><span class="roll"><span>Get the app</span><span aria-hidden="true">Get the app</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <div>
@@ -264,12 +275,14 @@
           <li><a href="/#features">Features</a></li>
           <li><a href="/lock-screen/">Lock screen logging</a></li>
           <li><a href="/apple-watch/">Apple Watch</a></li>
+          <li><a href="/ai-gym-coach/">AI gym coach</a></li>
           <li><a href="/pricing/">Pricing</a></li>
         </ul>
       </div>
       <div>
         <h2>Learn</h2>
         <ul>
+          <li><a href="/workout-plans/">Free workout plans</a></li>
           <li><a href="/progressive-overload/">Progressive overload guide</a></li>
           <li><a href="/faq/">FAQ</a></li>
           <li><a href="/support/">Support</a></li>

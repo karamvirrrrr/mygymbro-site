@@ -1,6 +1,6 @@
 # MyGymBro
 
-> MyGymBro is a strength training app for iPhone and Apple Watch. Every set has a target weight and reps worked out from your last session, and you log each set with one tap from the iPhone lock screen, the Dynamic Island or Apple Watch, without unlocking your phone. Free to download, no ads.
+> MyGymBro is a gym app and workout tracker for iPhone and Apple Watch. It gives you the weight and reps for every set, based on your last workout, and you log each set with one tap from the iPhone lock screen, the Dynamic Island or Apple Watch. It's free to download, with no ads.
 
 Updated 2026-12-22. Made by Kawin Pattiyawongse. Contact: kawin@mygymbroapp.co
 
@@ -8,16 +8,20 @@ Updated 2026-12-22. Made by Kawin Pattiyawongse. Contact: kawin@mygymbroapp.co
 - App Store: https://apps.apple.com/app/id6835295228 (name: "MyGymBro: Personal Gym Partner")
 - Platforms: iPhone (iOS 26 or later) and Apple Watch (watchOS 11 or later). No Android, no iPad app.
 - Category: Health & Fitness. Age rating 13+. GymBro, the AI coach, is 18+.
-- Free plan: every ready-made plan, a target for every set, lock screen and Apple Watch logging, swaps, friends, weekly boards, plan codes, all history and records. No ads.
+- Good for: people who want a gym app that tells them what to do, beginners, lifters who follow progressive overload, people who log from Apple Watch, and friends who train together.
+- App languages: English, Thai, Spanish and Brazilian Portuguese.
+- Free app: five workout plans (beginner full body, upper lower, push pull legs, dumbbells only, 5x5), weight and reps for every set, lock screen and Apple Watch logging, exercise swaps, friends, a weekly leaderboard, plan sharing and full workout history. Adults get 10 messages a month with the AI coach. No ads.
 - Pro: $4.99/month or $29.99/year (US). Adds your own plans, plan editing and charts past 4 weeks.
 - Pro + GymBro: $7.99/month or $39.99/year (US). Adds GymBro, an AI coach: 300 messages and 4 plan builds a month. 18+.
 - Yearly plans have a 7-day free trial, once per person.
 - Progression rule: hit the top of the rep range on every set and the weight goes up one step next time; otherwise the weight holds and you aim for one more rep; after more than 14 days away, it starts about 10% lighter.
-- Swaps: pick an exercise for the same muscles and the app works out a weight for it.
+- Swaps: choose another exercise for the same muscles and the app suggests a weight for it.
 - Works with no signal; syncs later. Health data is never sold or used for ads.
 
 ## Pages
 - [Home](https://mygymbroapp.co/): what MyGymBro does
+- [Workout plans](https://mygymbroapp.co/workout-plans/): five free plans with every exercise, set, rep and rest time
+- [AI gym coach](https://mygymbroapp.co/ai-gym-coach/): how GymBro builds a plan, limits and price
 - [Lock screen logging](https://mygymbroapp.co/lock-screen/): log sets from the iPhone lock screen and Dynamic Island
 - [Apple Watch](https://mygymbroapp.co/apple-watch/): the Watch app, requirements, Apple Health
 - [Progressive overload guide](https://mygymbroapp.co/progressive-overload/): double progression with a worked example
@@ -27,25 +31,31 @@ Updated 2026-12-22. Made by Kawin Pattiyawongse. Contact: kawin@mygymbroapp.co
 
 ## FAQ
 ### What is MyGymBro?
-MyGymBro is a strength training app for iPhone and Apple Watch. It gives every set a target weight and reps, worked out from your last session, and lets you log each set with one tap from your lock screen or your Apple Watch, without unlocking your phone.
+MyGymBro is a gym app and workout tracker for iPhone and Apple Watch. It gives you the weight and reps for every set, based on your last workout. You log each set with one tap from your lock screen or Apple Watch.
 
 ### Is MyGymBro free?
-Yes. The download is free, and the free version includes every ready-made plan, a target for every set, lock screen and Apple Watch logging, swaps, friends, weekly boards and plan codes. There are no ads. Pro adds your own plans, plan editing and charts past 4 weeks. Pro + GymBro adds the AI coach.
+Yes. The free app includes five workout plans, a target for every set, lock screen and Apple Watch logging, exercise swaps, friends and the weekly leaderboard. There are no ads. Pro adds your own plans, plan editing and charts past 4 weeks. Pro + GymBro adds plans built by the AI coach.
 
 ### How much does Pro cost?
-In the US, Pro is $4.99 a month or $29.99 a year. Pro + GymBro is $7.99 a month or $39.99 a year. Both yearly plans start with a 7-day free trial. Apple sets the price in other countries, and the app shows yours before you pay.
+In the US, Pro is $4.99 a month or $29.99 a year. Pro + GymBro is $7.99 a month or $39.99 a year. Both yearly plans start with a 7-day free trial. Prices differ by country, and the app shows yours before you pay.
 
 ### Can I log sets without unlocking my iPhone?
-Yes. During a workout, your current set sits on the lock screen and in the Dynamic Island. Change the weight and reps with minus and plus, then tap Done set. The rest timer starts by itself.
+Yes. During a workout, your current set is on the lock screen and in the Dynamic Island. Change the weight and reps with minus and plus, then tap Done set. The rest timer starts right away.
 
 ### Does it work on Apple Watch?
-Yes. The Watch app shows the weight, reps, Done and Skip on one screen, taps your wrist when rest is nearly over, and records a strength workout with heart rate and calories to Apple Health. It needs watchOS 11 or later and the iPhone app.
+Yes. The Watch app shows the weight, reps, Done and Skip on one screen. It taps your wrist when your rest is almost over, and saves a strength workout with heart rate and calories to Apple Health. You need watchOS 11 or later and the iPhone app.
 
-### How does MyGymBro decide the weight for my next set?
-If you hit the top of your rep range on every set last time, the weight goes up one step next time. If you didn't, the weight stays and you aim for one more rep. After more than two weeks away, it starts you about 10% lighter so you ease back in.
+### How does MyGymBro choose the weight for my next set?
+If you reached the top of your rep range on every set last time, the weight goes up one step. If you didn't, the weight stays the same and you aim for one more rep. After more than two weeks off, you start about 10% lighter.
+
+### Is MyGymBro good for beginners?
+Yes. The First Steps plan has three full body days a week on machines and dumbbells, and the app tells you when to add weight. You don't need to plan anything yourself.
+
+### Which workout plans are free?
+All five: First Steps (full body for beginners), Upper / Lower, Push Pull Legs, Dumbbells Only and Strength Base (5 sets of 5).
 
 ### Is there an Android version?
 No. MyGymBro is made for iPhone and Apple Watch only.
 
 ### Do I need an account?
-No. You can train without an account, and your log stays on your iPhone and Watch. An account adds backup, friends and boards.
+No. You can train without an account, and your workouts stay on your iPhone and Watch. An account adds backup, friends and the leaderboard.

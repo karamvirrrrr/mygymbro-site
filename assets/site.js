@@ -1,4 +1,4 @@
-// MyGymBro website: header line, 3D clips, GymBro's scroll story, phone menu, invite page. No tracking.
+// MyGymBro website: header line, 3D clips, phone menu, invite page. No tracking.
 (() => {
   const head = document.querySelector('.site-head');
   const onScroll = () => head && head.classList.toggle('scrolled', window.scrollY > 8);
@@ -41,43 +41,19 @@
       // a slow connection gets the still picture straight away, not a black hole
       const late = setTimeout(() => { if (!box.classList.contains('playing')) { still(); v.remove(); } }, 1000);
       v.addEventListener('playing', () => { clearTimeout(late); box.classList.add('playing'); still(); }, { once: true });
+      // the last frame is the still picture, so the clip can go once it has played
+      v.addEventListener('ended', () => { still(); requestAnimationFrame(() => requestAnimationFrame(() => v.remove())); }, { once: true });
       v.play().catch(still);
     }), { threshold: 0.35 });
     document.querySelectorAll('[data-film]').forEach((f) => { f.classList.add('waiting'); near.observe(f); play.observe(f); });
-    // the rest clock counts down with the ring on the plate
-    document.querySelectorAll('[data-clock]').forEach((c) => {
-      const v = c.parentElement.querySelector('video');
-      const tick = () => {
-        const left = Math.round(150 - 108 * (v.duration ? v.currentTime / v.duration : 0));
-        c.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-        if (!v.ended) requestAnimationFrame(tick);
-      };
-      v.addEventListener('playing', tick, { once: true });
-    });
   }
 
-  // GymBro's story: the chips land, the iron goes white hot, the plan opens.
-  const story = document.querySelector('[data-story]');
-  if (story && !calm) {
-    const chips = [...story.querySelectorAll('.chips li')];
-    const part = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
-    const ease = (x) => 1 - Math.pow(1 - x, 3);
-    let queued = false;
-    const draw = () => {
-      queued = false;
-      const b = story.getBoundingClientRect(), room = b.height - innerHeight;
-      const p = Math.max(0, Math.min(1, -b.top / room));
-      story.dataset.p = p.toFixed(4);
-      story.dataset.step = p < 0.1 ? 0 : p < 0.6 ? 1 : 2;
-      chips.forEach((c, i) => c.style.setProperty('--a', ease(part(p, 0.12 + i * 0.12, 0.22 + i * 0.12))));
-      story.style.setProperty('--flood', part(p, 0.58, 0.7));
-      story.style.setProperty('--open', ease(part(p, 0.64, 0.84)));
-      story.classList.toggle('lit', p > 0.64);
-    };
-    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
-    draw();
+  // The example chart and GymBro's chat build up once, when they come on screen.
+  if (!calm) {
+    const build = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); build.unobserve(e.target); }
+    }), { threshold: 0.3 });
+    document.querySelectorAll('[data-in]').forEach((x) => build.observe(x));
   }
 
   // Friend and plan links (mygymbroapp.co/add/@name, /plan/MGB-XXXXXX) open the app

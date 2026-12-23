@@ -1,9 +1,9 @@
 // The plate wall from the launch film, live: thousands of small iron plates that
 // glow when they are hot. A 2D canvas paints what the wall shows (red = heat,
 // green = cold light) and the shader turns every cell into a lit plate.
-// Hero: last time's weight in cold iron heats up into today's, and the plates
-// warm under the cursor. Coach: GymBro's glow. Runs only while on screen, drops
-// its resolution on slow machines, and draws one still frame for reduced motion.
+// Hero: a ring of heat, shaped like a weight plate, sits behind the iPhone, and the
+// plates warm under the cursor. Runs only while on screen, drops its resolution on
+// slow machines, and draws one still frame for reduced motion.
 (() => {
   const VERT = `#version 300 es
 in vec2 a; void main(){ gl_Position=vec4(a,0.,1.); }`;
@@ -78,12 +78,10 @@ void main(){
   c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./1.9));
   c+=(hash(f+fract(uTime)*91.)-.5)*.018; o=vec4(c,1.);
 }`;
-  const FONT = '"Inter Tight", system-ui, sans-serif';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const out = (x) => 1 - Math.pow(1 - clamp(x), 4);
   const mix = (a, b, t) => a + (b - a) * t;
-  const decay = (t, s) => (t < 0 ? 0 : Math.exp(-t / s));
 
   function wall(canvas, opt = {}) {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep });
@@ -163,31 +161,20 @@ void main(){
     c.fillStyle = g;
     c.fillRect(x - r, y - r, r * 2, r * 2);
   };
-  // the weight, as large as the canvas allows; "kg" only where there is room
-  const weight = (c, w, h, n, color, cy) => {
-    const wide = w > h * 1.1;
-    let size = wide ? Math.min(h * 0.54, w * 0.31) : w * 0.5;
-    c.textBaseline = 'alphabetic';
-    c.textAlign = 'left';
-    c.fillStyle = color;
-    const set = (s) => { c.font = `800 ${s}px ${FONT}`; if ('letterSpacing' in c) c.letterSpacing = `${-s * 0.03}px`; };
-    set(size);
-    if (!wide) { size *= Math.min(1, (w * 0.86) / c.measureText('82.5').width); set(size); }
-    const a = c.measureText(n).width;
-    set(size * 0.42);
-    const b = wide ? c.measureText('kg').width + size * 0.1 : 0;
-    const x = w / 2 - (a + b) / 2, y = h * cy + size * 0.36;
-    if (wide) c.fillText('kg', x + a + size * 0.1, y);
-    set(size);
-    c.fillText(n, x, y);
+  const ring = (c, x, y, r, width, v, sweep) => {
+    c.strokeStyle = `rgba(255,0,0,${v})`;
+    c.lineWidth = width;
+    c.beginPath();
+    c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sweep);
+    c.stroke();
   };
 
   const scenes = {
     hero(w, canvas) {
-      const FLIP = 1.5;
       const trail = [];
       const eye = { x: 0, y: 0, tx: 0, ty: 0 };
-      const host = canvas.parentElement;
+      const host = canvas.parentElement.parentElement;
+      const phone = host.querySelector('.d-phone');
       if (matchMedia('(hover: hover)').matches && !calm) {
         host.addEventListener('pointermove', (e) => {
           const b = canvas.getBoundingClientRect();
@@ -198,54 +185,33 @@ void main(){
           if (trail.length > 70) trail.shift();
         }, { passive: true });
       }
-      let was = true;
+      // the ring is centred on the iPhone, wherever the layout puts it
+      const spot = { x: 0.7, y: 0.55, r: 0.4 };
+      const aim = () => {
+        if (!phone?.offsetWidth) return;
+        const b = canvas.getBoundingClientRect(), d = phone.parentElement.getBoundingClientRect();
+        spot.x = (d.left + d.width / 2 - b.left) / b.width;
+        spot.y = (d.top + d.height * 0.47 - b.top) / b.height;
+        spot.r = Math.min((d.height * 0.43) / b.height, (0.47 * b.width) / b.height);
+      };
+      aim();
+      new ResizeObserver(aim).observe(canvas);
       return (t, dt) => {
-        const wide = w.aspect > 1.1, cy = wide ? 0.33 : 0.27;
-        const hot = t >= FLIP, k = decay(t - FLIP, 0.32);
+        const wide = w.aspect > 1.1, heat = out((t - 0.2) / 2.2), settle = out(t / 2.6);
         eye.x += (eye.tx - eye.x) * Math.min(1, dt * 3);
         eye.y += (eye.ty - eye.y) * Math.min(1, dt * 3);
         for (const p of trail) p.v *= Math.exp(-dt / 0.75);
         while (trail.length && trail[0].v < 0.03) trail.shift();
-        const busy = t < FLIP + 3 || trail.length > 0;
-        const repaint = busy || was;
-        was = busy;
         w.draw({
-          t, repaint, plate: wide ? 0.172 : 0.15, iron: 1, glow: 1.1,
-          light: [wide ? 7 * Math.sin(t * 0.55 - 1.3) : 5 * Math.sin(t * 0.55 - 1.3), wide ? 3 : 4.4],
-          cam: {
-            zoom: hot ? mix(0.95, 1.02, out((t - FLIP) / 2.4)) + k * 0.13 : mix(1.9, 1.04, out(t / FLIP)),
-            y: 0,
-            rx: (hot ? mix(-0.12, 0, out((t - FLIP) / 2.5)) : mix(-0.55, -0.12, out(t / FLIP))) + eye.y * 0.12,
-            ry: (hot ? mix(-0.2, 0, out((t - FLIP) / 3)) : mix(0.55, 0.12, out(t / FLIP))) + eye.x * 0.16,
-          },
-          ripple: { x: 0, y: (0.5 - cy) * 9, r: (t - FLIP) * 15, a: decay(t - FLIP, 0.4) },
+          t, plate: wide ? 0.172 : 0.12, iron: 1, glow: 1.05,
+          light: [w.aspect * 4.5 * Math.sin(t * 0.5 - 1.3), wide ? 3 : 1],
+          cam: { zoom: mix(1.5, 1.01, settle), rx: mix(-0.35, 0, settle) + eye.y * 0.07, ry: mix(0.3, 0, settle) + eye.x * 0.09 },
           paint: (c, W, H) => {
-            if (!hot) weight(c, W, H, '80', `rgb(0,${Math.round(195 * out(t / 0.7))},0)`, cy);
-            else weight(c, W, H, '82.5', `rgba(${Math.round(160 + 95 * k)},0,0,${mix(0.3, 1, clamp((t - FLIP) / 0.27))})`, cy);
-            for (const p of trail) orb(c, p.x * W, p.y * H, H * 0.105, p.v * 0.3);
-          },
-        });
-      };
-    },
-    coach(w, canvas) {
-      const state = canvas.closest('[data-story]');
-      return (t) => {
-        const p = Number(state?.dataset.p || 0), flood = clamp((p - 0.6) / 0.12);
-        const wide = w.aspect > 1.1, breathe = 1 + 0.05 * Math.sin(t * 5.4);
-        w.draw({
-          t, plate: wide ? 0.215 : 0.19, iron: 0.5, glow: 1.15, light: [4 * Math.sin(t), 3],
-          cam: { zoom: 1.12 + flood * 1.8, rx: 0.1 * Math.sin(t * 0.75), ry: 0.12 * Math.sin(t * 0.9), roll: 0.03 * Math.sin(t * 0.3) },
-          ripple: { x: 0, y: 1.2, r: ((t * 3.2) % 14), a: 0.35 * decay((t * 3.2) % 14, 6) },
-          paint: (c, W, H) => {
-            const u = H / 9, x = W / 2, y = H * 0.37, r = Math.min(2.5 * u, W * 0.3) * breathe;
-            orb(c, x, y, r * 2.3, 0.34);
-            for (let i = 0; i < 60; i++) {
-              const a = (i * Math.PI * 2) / 60;
-              const wob = 1 + 0.1 * Math.sin(a * 3 + t * 3.3) + 0.06 * Math.sin(a * 5 - t * 5);
-              const lit = 0.3 + 0.34 * Math.pow(0.5 + 0.5 * Math.sin(a - t * 2.7), 2);
-              orb(c, x + Math.cos(a) * r * 1.35 * wob, y + Math.sin(a) * r * 1.1 * wob, r * (0.27 + 0.1 * Math.sin(a * 2 + t * 3.7)), Math.min(0.5, lit * 0.6));
-            }
-            if (flood > 0) { c.fillStyle = `rgba(255,0,0,${flood})`; c.fillRect(0, 0, W, H); }
+            const x = spot.x * W, y = spot.y * H, r = spot.r * H, b = 1 + 0.06 * Math.sin(t * 1.1);
+            orb(c, x, y, r * 1.5, 0.2 * heat * b);
+            ring(c, x, y, r, r * 0.2, 0.62 * heat * b, heat);
+            ring(c, x, y, r, r * 0.09, 0.3 * heat, heat);
+            for (const p of trail) orb(c, p.x * W, p.y * H, H * 0.09, p.v * 0.3);
           },
         });
       };
@@ -292,8 +258,7 @@ void main(){
     document.addEventListener('visibilitychange', sync);
   }
 
-  window.MGBWall = { wall, orb, weight };
+  window.MGBWall = { wall, orb };
   const start = () => document.querySelectorAll('canvas[data-wall]').forEach(mount);
-  // the numbers are drawn with the page font, so wait for it (but never for long)
-  Promise.race([document.fonts.load(`800 100px "Inter Tight"`, '82.5kg'), new Promise((r) => setTimeout(r, 1500))]).then(start, start);
+  start();
 })();
